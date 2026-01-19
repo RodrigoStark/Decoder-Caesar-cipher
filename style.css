@@ -144,3 +144,10 @@ button:hover {
   background: #e65c00;
   transform: translateY(-2px);
 }
+p {
+  margin-top: 15px;
+  margin-bottom: 5px;
+  color: #ff6600;     
+  font-weight: bold; 
+}
+
