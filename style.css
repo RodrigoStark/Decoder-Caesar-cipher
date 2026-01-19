@@ -1,0 +1,146 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: url("img/voice.jpeg") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;s
+  color: #f0f0f0;
+  overflow: hidden;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.overlay.active {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.glitch-bg {
+  position: fixed;
+  inset: 0;
+  background: url("img/voice.jpeg") no-repeat center center fixed;
+  background-size: cover;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: screen;
+  filter: contrast(120%) saturate(130%);
+  transition: opacity 0.2s ease;
+}
+
+.glitch-bg.active {
+  opacity: 0.35;
+}
+
+.glitch-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 120, 0, 0.08),
+    rgba(255, 120, 0, 0.08) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.4;
+}
+
+#matrixCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 3;
+}
+
+#matrixCanvas.active {
+  opacity: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 4;
+  background: rgba(15, 15, 15, 0.92);
+  max-width: 600px;
+  width: 100%;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.container.animate {
+  transform: scale(1.02);
+  box-shadow: 0 0 40px rgba(255, 102, 0, 0.6);
+}
+
+h2 {
+  text-align: center;
+  color: #ff6600;
+  margin-bottom: 20px;
+}
+
+h3 {
+  margin-top: 20px;
+  color: #ff6600;
+}
+
+p {
+  margin-top: 15px;
+  margin-bottom: 5px;
+}
+
+textarea,
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 5px;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 5px;
+  border: none;
+  background: #ff6600;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: #e65c00;
+  transform: translateY(-2px);
+}

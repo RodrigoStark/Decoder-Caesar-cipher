@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Codificador de Mensagens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    
+  <div class="overlay" id="overlay"></div>
+
+  <div class="glitch-bg" id="glitchBg"></div>
+
+  <canvas id="matrixCanvas"></canvas>
+
+  <div class="container" id="container">
+    <h2>V.O.I.C.E</h2>
+
+    <p>Mensagem:</p>
+    <textarea id="texto" rows="5" placeholder="Digite sua mensagem aqui..."></textarea>
+
+    <p>Deslocamento (Chave):</p>
+    <input type="number" id="shift" value="3">
+
+    <div class="buttons">
+      <button id="btnCodificar">Codificar</button>
+      <button id="btnDecodificar">Decodificar</button>
+    </div>
+
+    <h3>Resultado:</h3>
+    <textarea id="resultado" rows="5" readonly></textarea>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
